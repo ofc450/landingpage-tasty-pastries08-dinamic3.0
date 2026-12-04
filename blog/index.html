@@ -120,7 +120,8 @@
  <section class="cta"><h2>Descubre también nuestra propuesta</h2><p>Repostería artesanal elaborada por encargo en Caracas.</p><a href="../#catalogo">Conocer Tasty Pastries</a></section>  
  <footer>© <span id="year"></span> Tasty Pastries · Caracas, Venezuela</footer>  
  <script>  
- const POSTS_URL = './data/publicaciones.json';  
+ const API_BLOG_URL = 'https://script.google.com/macros/s/AKfycbzBNp9tQ0ZJR9V7BIAIk1lHVDl6JlT-5pSYpqxw6MZvFR2VmNVlDrJ9FLRfaAHOezbckw/exec';
+ const FALLBACK_POSTS_URL = './data/publicaciones.json';  
  const postsEl = document.getElementById('posts');  
  const emptyEl = document.getElementById('empty');  
  const noResultsEl = document.getElementById('no-results');  
@@ -188,12 +189,16 @@
  document.getElementById('tag-filters').addEventListener('click',event=>{  
  const button=event.target.closest('[data-tag]'); if(!button)return;  
  activeTag=button.dataset.tag;  
- document.querySelectorAll('[data-tag]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));  
- renderPosts();  
- });  
- document.getElementById('year').textContent=new Date().getFullYear();  
- fetch(POSTS_URL).then(response=>{if(!response.ok)throw new Error('No se pudo leer el registro');return response.json();})  
- .then(data=>{publications=Array.isArray(data.publicaciones)?data.publicaciones:[];renderPosts();})  
+ document.querySelectorAll('[data-tag]').forEach(item=>item.setAtfunction cargarPublicaciones(){
+ const apiUrl = API_BLOG_URL + (API_BLOG_URL.includes('?') ? '&' : '?') + 'tipo=blog&_=' + Date.now();
+ const fallbackUrl = FALLBACK_POSTS_URL + (FALLBACK_POSTS_URL.includes('?') ? '&' : '?') + '_=' + Date.now();
+ return fetch(apiUrl, { cache: 'no-store' })
+ .then(response=>{if(!response.ok)throw new Error('Error en API');return response.json();})
+ .then(data=>{if(data && Array.isArray(data.publicaciones))return data;throw new Error('Formato API inválido');})
+ .catch(()=>fetch(fallbackUrl, { cache: 'no-store' }).then(response=>{if(!response.ok)throw new Error('No se pudo leer el registro');return response.json();}));
+}
+ cargarPublicaciones()
+ .then(data=>{publications=Array.isArray(data.publicaciones)?data.publicaciones:[];renderPosts();})
  .catch(()=>{publications=[];emptyEl.hidden=false;countEl.textContent='Contenido en preparación';});  
  </script>  
 </body>  
