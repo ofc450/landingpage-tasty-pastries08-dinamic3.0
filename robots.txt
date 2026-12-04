@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ofc450.github.io/landingpage-tasty-pastries08-dinamic3.0/sitemap.xml
