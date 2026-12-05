@@ -120,7 +120,7 @@
   <section class="cta"><h2>Descubre también nuestra propuesta</h2><p>Repostería artesanal elaborada por encargo en Caracas.</p><a href="../#catalogo">Conocer Tasty Pastries</a></section>
   <footer>© <span id="year"></span> Tasty Pastries · Caracas, Venezuela</footer>
   <script>
-    const API_BLOG_URL = 'https://script.google.com/macros/s/AKfycbzBNp9tQ0ZJR9V7BIAIk1lHVDl6JlT-5pSYpqxw6MZvFR2VmNVlDrJ9FLRfaAHOezbckw/exec';
+    const API_BLOG_URL = 'https://script.google.com/macros/s/AKfycbyjREJ-sOwSZvClJVILak78aXt7r2JcRb6Wu3pIcsa1Bu2ORxQr24opV-uPGd3fDb5UQw/exec';
     const FALLBACK_POSTS_URL = './data/publicaciones.json';
     const postsEl = document.getElementById('posts');
     const emptyEl = document.getElementById('empty');
@@ -133,6 +133,7 @@
       const val = String(src || '').trim();
       if (!val) return '';
       if (/^https?:\/\//i.test(val) || val.startsWith('/') || val.startsWith('../')) return val;
+      if (val.startsWith('blog/')) return val.slice(5);
       return '../' + val;
     }
     function renderPosts(){
