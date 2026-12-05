@@ -56,7 +56,8 @@
     .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
     .card{background:#fff;border:1px solid #a878532b;border-radius:16px;overflow:hidden;box-shadow:0 7px 22px #563b300d;transition:transform .25s ease,box-shadow .25s ease}
     .card:hover{transform:translateY(-4px);box-shadow:0 14px 28px #563b301a}
-    .card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#eadfce}.cardbody{padding:20px}
+    .card img{width:100%;aspect-ratio:4/5;object-fit:contain;object-position:center;display:block;background:#F4EBDD;padding:6px}
+    .cardbody{padding:20px}
     .tag{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--caramel);font-weight:700}
     .card h3{font-size:1.35rem;margin:8px 0}.card p{font-size:.9rem;color:#81796e;margin:0 0 15px}
     .read{color:var(--caramel);font-weight:700;text-decoration:none}.read:hover{text-decoration:underline}
@@ -145,7 +146,7 @@
       });
       postsEl.innerHTML = filtered.map(post => {
         const imgSrc = resolveBlogImg(post.imagen);
-        const image = imgSrc ? '<img src="'+safe(imgSrc)+'" alt="'+safe(post.imagen_alt || post.titulo)+'" loading="lazy" onerror="this.outerHTML=\'<div style=&quot;aspect-ratio:16/10;background:#eadfce&quot;></div>\'">' : '<div style="aspect-ratio:16/10;background:#eadfce"></div>';
+        const image = imgSrc ? '<img src="'+safe(imgSrc)+'" alt="'+safe(post.imagen_alt || post.titulo)+'" loading="lazy" onerror="this.outerHTML=\'<div style=&quot;aspect-ratio:4/5;background:#eadfce&quot;></div>\'">' : '<div style="aspect-ratio:4/5;background:#eadfce"></div>';
         const href = post.ruta ? safe(post.ruta) : (post.slug ? 'articulos/plantilla.html?slug='+encodeURIComponent(post.slug) : '#');
         const absoluteUrl = new URL(href, window.location.href).href;
         return '<article class="card">'+image+'<div class="cardbody"><span class="tag">'+safe(post.categoria_label || post.categoria)+'</span><h3>'+safe(post.titulo)+'</h3><p>'+safe(post.resumen)+'</p><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="read" data-article-slug="'+safe(post.slug)+'" data-article-category="'+safe(post.categoria)+'" href="'+href+'">Leer artículo →</a><button type="button" class="share-post" data-share-url="'+safe(absoluteUrl)+'" data-share-title="'+safe(post.titulo)+'" data-article-slug="'+safe(post.slug)+'" style="border:1px solid #A87853;border-radius:999px;padding:8px 13px;color:#563B30;font-weight:700;background:#fff;cursor:pointer">↗ Compartir</button></div></div></article>';
