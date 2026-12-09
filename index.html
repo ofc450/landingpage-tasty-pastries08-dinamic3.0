@@ -15,8 +15,8 @@
   <!-- Fuentes tipográficas: Playfair Display (Serif) y Lato (Sans-serif) -->
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    body { 
-      font-family: 'Lato', sans-serif; 
+    body {
+      font-family: 'Lato', sans-serif;
       background-color: #F4EBDD; /* Crema */
       color: #563B30; /* Chocolate */
     }
@@ -27,7 +27,7 @@
     .bg-caramelo { background-color: #A87853; }
     .text-oliva { color: #899078; }
     .bg-oliva { background-color: #899078; }
-    
+
     .card:hover { transform: translateY(-4px); transition: all 0.3s ease; box-shadow: 0 10px 15px -3px rgba(86, 59, 48, 0.1); }
     /* Tarjetas de producto: presentación uniforme y acabado editorial */
     .product-card, .featured-card {
@@ -182,7 +182,7 @@
     @media(max-width:767px) { .philosophy-inner { grid-template-columns:1fr; gap:2rem; } .philosophy-intro { max-width:38rem; margin:0 auto; text-align:center; } .philosophy-note { margin-inline:auto; } .philosophy-grid { gap:.75rem; } .philosophy-card { min-height:17rem; } .philosophy-front,.philosophy-detail { padding:1.1rem; } .philosophy-detail p { font-size:.82rem; } }
     @media(max-width:390px) { .philosophy-grid { grid-template-columns:1fr; } .philosophy-card { min-height:auto; } }
     @media(prefers-reduced-motion:reduce) { .philosophy-card,.philosophy-image,.philosophy-front,.philosophy-detail { transition:none; } }
-    
+
     /* Popup promocional administrado desde Google Sheets */
     .promo-overlay { position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; box-sizing:border-box; width:100%; height:100%; padding:1rem; overflow-y:auto; background:rgba(35,25,20,.68); backdrop-filter:blur(5px); }
     .promo-overlay[hidden] { display:none !important; }
@@ -216,7 +216,7 @@
       .promo-action { margin-top:.7rem; }
     }
     @media(prefers-reduced-motion:reduce) { .promo-dialog { animation:none; } .promo-action { transition:none; } }
-    
+
     /* Contención horizontal y centrado de ventanas sobre el viewport */
     html, body {
       width:100% !important;
@@ -244,7 +244,11 @@
       margin:auto !important;
       min-width:0 !important;
     }
-    
+    #promo-dialog.sin-imagen {
+      grid-template-columns:minmax(0,1fr) !important;
+      max-width:34rem !important;
+    }
+
     /* Ficha de producto: centrado explícito con flex, independiente de Tailwind */
     #modal-producto {
       position:fixed !important;
@@ -282,7 +286,7 @@
       #modal-producto { padding:.75rem !important; }
       #modal-producto > div { flex-basis:100% !important; max-width:28rem !important; }
     }
-    
+
     /* Decoración navideña temporal Tasty Pastries */
     #christmas-stars {
       position:fixed; inset:0; width:100vw; height:100vh; overflow:hidden;
@@ -399,7 +403,7 @@
   <noscript><img height="1" width="1" style="display:none"
     src="https://www.facebook.com/tr?id=1142579158088783&ev=PageView&noscript=1"
     alt=""></noscript>
-  
+
   <!-- Ventana promocional administrada desde Google Sheets -->
   <div id="promo-overlay" class="promo-overlay" hidden aria-hidden="true">
     <section id="promo-dialog" class="promo-dialog" role="dialog" aria-modal="true" aria-labelledby="promo-title">
@@ -413,7 +417,7 @@
       </div>
     </section>
   </div>
-  
+
   <!-- Encabezado fijo: navegación, carrito y referencia BCV -->
   <div class="sticky top-0 z-40">
     <!-- SECCIÓN 1: NAVEGACIÓN -->
@@ -444,7 +448,7 @@
         <a href="blog/" onclick="toggleMenuMovil(false)" class="!my-2 !rounded-xl !border-0 !bg-[#A87853] !px-4 !py-3 !text-center !font-bold !text-white !shadow-md">✦ DESCUBRE EL BLOG DE RECETAS ↗</a>
       </div>
     </nav>
-  
+
     <!-- Barra de Tasa BCV -->
     <div class="bg-white/60 py-2 border-b border-[#A87853]/10 text-center text-xs md:text-sm font-bold text-[#563B30] flex justify-center gap-4 flex-wrap items-center px-2">
       <span id="catalogo-status" class="text-[#899078] font-normal text-xs">Cargando catálogo...</span>
@@ -453,7 +457,7 @@
       <span id="fecha-hora-display" class="text-[#899078]">🕒 Cargando...</span>
     </div>
   </div>
-  
+
   <!-- SECCIÓN 2: PORTADA PRINCIPAL (HERO) -->
   <header class="hero-section px-4">
     <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
@@ -486,7 +490,7 @@
       <span>Sin azúcar</span><span>Sin gluten</span><span>Sin harina de trigo</span><span>Sin conservantes</span>
     </div>
   </div>
-  
+
   <!-- SECCIÓN 3: FILOSOFÍA Y PROPUESTA DE VALOR -->
   <section id="filosofia" class="philosophy-section">
     <div class="philosophy-inner">
@@ -521,7 +525,7 @@
       <p class="philosophy-footnote">Toca o pasa el cursor sobre cada imagen para descubrir más. Consulta siempre los ingredientes específicos de cada producto.</p>
     </div>
   </section>
-  
+
   <!-- SECCIÓN 4: PRODUCTOS DESTACADOS -->
   <section id="favoritos" class="max-w-6xl mx-auto px-4 pt-16">
     <div class="text-center max-w-2xl mx-auto mb-8">
@@ -533,7 +537,7 @@
       <p class="text-[#899078] text-sm col-span-full text-center">Preparando nuestra selección...</p>
     </div>
   </section>
-  
+
   <!-- SECCIÓN DESTACADA: BLOG DE RECETAS -->
   <section id="blog-tasty" class="mx-auto max-w-6xl px-4 py-12 md:py-16">
     <div class="relative overflow-hidden rounded-[2rem] border border-[#A87853]/30 bg-gradient-to-br from-[#563B30] via-[#684737] to-[#8B6042] px-6 py-10 text-center text-[#F4EBDD] shadow-[0_18px_45px_rgba(86,59,48,.2)] md:px-12 md:py-14">
@@ -550,7 +554,7 @@
       </div>
     </div>
   </section>
-  
+
   <!-- SECCIÓN 5: CATÁLOGO DE PRODUCTOS -->
   <main id="catalogo" class="max-w-6xl mx-auto py-16 px-4">
     <!-- A. Ponqués -->
@@ -558,56 +562,56 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16" id="grid-ponques">
       <p class="text-[#899078] text-sm col-span-full">Cargando catálogo...</p>
     </div>
-  
+
     <!-- A2. Ponqués con Harina de Almendras -->
     <h2 class="text-3xl font-bold mb-8 border-b border-[#A87853]/30 pb-3 text-[#563B30]">Ponqués con Harina de Almendras</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16" id="grid-almendras">
       <p class="text-[#899078] text-sm col-span-full">Cargando catálogo...</p>
     </div>
-  
+
     <!-- B. Coffee Cakes -->
     <h2 class="text-3xl font-bold mb-8 border-b border-[#A87853]/30 pb-3 text-[#563B30]">Coffee Cakes</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16" id="grid-coffeecakes">
       <p class="text-[#899078] text-sm col-span-full">Cargando catálogo...</p>
     </div>
-  
+
     <!-- C. Brazos Gitanos -->
     <h2 class="text-3xl font-bold mb-8 border-b border-[#A87853]/30 pb-3 text-[#563B30]">Brazos Gitanos</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16" id="grid-brazosgitanos">
       <p class="text-[#899078] text-sm col-span-full">Cargando catálogo...</p>
     </div>
-  
+
     <!-- D. Cheesecakes -->
     <h2 class="text-3xl font-bold mb-8 border-b border-[#A87853]/30 pb-3 text-[#563B30]">Cheesecakes</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16" id="grid-cheesecakes">
       <p class="text-[#899078] text-sm col-span-full">Cargando catálogo...</p>
     </div>
-  
+
     <!-- E. Tortas de Cumpleaños -->
     <h2 class="text-3xl font-bold mb-8 border-b border-[#A87853]/30 pb-3 text-[#563B30]">Tortas de Cumpleaños</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16" id="grid-tortas">
       <p class="text-[#899078] text-sm col-span-full">Cargando catálogo...</p>
     </div>
-  
+
     <!-- F. Galletas -->
     <h2 class="text-3xl font-bold mb-8 border-b border-[#A87853]/30 pb-3 text-[#563B30]">Galletas</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16" id="grid-galletas">
       <p class="text-[#899078] text-sm col-span-full">Cargando catálogo...</p>
     </div>
-  
+
     <!-- G. Navideños -->
     <h2 class="text-3xl font-bold mb-8 border-b border-[#A87853]/30 pb-3 text-[#563B30]">Navideños</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16" id="grid-navidenos">
       <p class="text-[#899078] text-sm col-span-full">Cargando catálogo...</p>
     </div>
-  
+
     <!-- H. Otras Propuestas -->
     <h2 class="text-3xl font-bold mb-8 border-b border-[#A87853]/30 pb-3 text-[#563B30]">Otras Propuestas</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16" id="grid-otras">
       <p class="text-[#899078] text-sm col-span-full">Cargando catálogo...</p>
     </div>
   </main>
-  
+
   <!-- SECCIÓN 5: ELABORACIÓN PERSONALIZADA -->
   <section id="elaboracion" class="bg-[#563B30] text-[#F4EBDD] py-16 px-4 text-center">
     <div class="max-w-4xl mx-auto">
@@ -617,7 +621,7 @@
       </p>
     </div>
   </section>
-  
+
   <!-- SECCIÓN 6: EXPERIENCIA DE COMPRA -->
   <section id="experiencia" class="experience-section">
     <div class="max-w-6xl mx-auto">
@@ -662,7 +666,7 @@
       </div>
     </div>
   </section>
-  
+
   <!-- PREGUNTAS FRECUENTES -->
   <section id="preguntas-frecuentes" class="faq-section">
     <div class="max-w-4xl mx-auto">
@@ -711,7 +715,7 @@
       </div>
     </div>
   </section>
-  
+
   <!-- SECCIÓN 7: MOMENTOS ESPECIALES & SECCIÓN 8: TESTIMONIOS -->
   <section id="momentos" class="bg-white py-16 px-4 border-t border-[#A87853]/10">
     <div class="max-w-6xl mx-auto">
@@ -734,7 +738,7 @@
       </div>
     </div>
   </section>
-  
+
   <!-- SECCIÓN 9: CIERRE COMERCIAL -->
   <footer id="contacto" class="bg-[#563B30] text-[#F4EBDD] py-16 text-center px-4">
     <h2 class="text-3xl md:text-4xl font-bold mb-4">TU PRÓXIMO MOMENTO DELICIOSO COMIENZA AQUÍ.</h2>
@@ -745,7 +749,7 @@
     </div>
     <p class="text-xs text-[#F4EBDD]/60 uppercase tracking-widest">Atención en Caracas, Venezuela • @tastypastries08</p>
   </footer>
-  
+
   <!-- MODAL DE PRODUCTO (Ficha individual) -->
   <div id="modal-producto" class="fixed inset-0 bg-black/60 z-50 hidden flex justify-center items-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl modal-enter relative">
@@ -755,7 +759,7 @@
         <h3 id="modal-nombre" class="text-2xl font-bold text-[#563B30] mb-2 font-serif">Nombre</h3>
         <p id="modal-desc" class="text-[#899078] text-sm mb-4">Descripción</p>
         <div id="modal-detalles" class="space-y-4 mb-5"></div>
-  
+
         <div class="flex justify-between items-center mt-2 border-t border-[#A87853]/20 pt-4 gap-3">
           <span id="modal-precio" class="text-2xl font-bold text-[#A87853]">$0</span>
           <button id="btn-modal-agregar" class="bg-[#563B30] text-white px-6 py-3 rounded-xl font-bold hover:bg-[#3a2720] transition">Añadir al carrito</button>
@@ -763,7 +767,7 @@
       </div>
     </div>
   </div>
-  
+
   <!-- PANEL DEL CARRITO -->
   <div id="panel-carrito" class="fixed inset-0 bg-black/50 z-50 hidden flex justify-end">
     <div class="bg-white w-full max-w-md h-full p-6 overflow-y-auto flex flex-col justify-between shadow-2xl modal-enter">
@@ -772,11 +776,11 @@
           <h3 class="text-2xl font-bold text-[#563B30] font-serif">Tu Pedido 🛒</h3>
           <button onclick="toggleCarrito()" class="text-[#899078] hover:text-[#563B30] font-bold text-xl">✕</button>
         </div>
-  
+
         <div id="lista-carrito-items" class="space-y-3 mb-6">
           <p class="text-[#899078] text-sm text-center py-8">Tu carrito está vacío</p>
         </div>
-  
+
         <div class="bg-[#F4EBDD]/30 p-5 rounded-2xl border border-[#A87853]/10 space-y-4">
           <div>
             <label class="block text-xs font-bold uppercase text-[#A87853] mb-1">Modalidad de Entrega</label>
@@ -785,13 +789,13 @@
               <option value="pickup">Pick-up (retiro coordinado)</option>
             </select>
           </div>
-  
+
           <div>
             <label class="block text-xs font-bold uppercase text-[#A87853] mb-1">Forma de pago</label>
             <div class="w-full p-3 border rounded-lg bg-white text-sm font-bold text-[#563B30]">Pago Móvil</div>
             <p class="text-xs text-[#899078] mt-1">Los datos para realizar el pago se confirman por WhatsApp al validar la disponibilidad. El pedido se formaliza cuando recibimos y verificamos el pago.</p>
           </div>
-  
+
           <div>
             <label class="block text-xs font-bold uppercase text-[#A87853] mb-1">Tu Nombre (Opcional)</label>
             <input type="text" id="cliente-nombre" placeholder="Nombre completo" class="w-full p-2 border rounded-lg text-sm bg-white outline-none">
@@ -805,10 +809,11 @@
             <label class="block text-xs font-bold uppercase text-[#A87853] mb-1">Observaciones (Opcional)</label>
             <input type="text" id="cliente-obs" placeholder="Indicaciones para la entrega (opcional)" class="w-full p-2 border rounded-lg text-sm bg-white outline-none">
           </div>
-  
+
           <div class="border-t border-[#A87853]/20 pt-4 space-y-2 text-sm">
             <div class="flex justify-between text-[#563B30]"><span>Subtotal Productos:</span><span id="txt-subtotal">$0</span></div>
             <div class="flex justify-between text-[#899078]" id="fila-promocion" style="display:none"><span id="txt-promocion-label">Descuento promocional:</span><span id="txt-promocion">-$0</span></div>
+            <p class="text-xs text-[#A87853] font-medium" id="aviso-promocion" style="display:none"></p>
             <div class="flex justify-between text-[#899078]" id="fila-producto-prueba" style="display:none"><span>Producto de prueba:</span><span id="txt-producto-prueba"></span></div>
             <div class="flex justify-between text-[#899078]" id="fila-delivery"><span>Delivery preliminar (hasta 18 km):</span><span id="txt-delivery">$4</span></div>
             <p class="text-xs text-[#899078]" id="aviso-delivery">USD 4 es una tarifa preliminar para ubicaciones dentro de un radio de 18 km. Comparte tu ubicación de Google Maps por WhatsApp para confirmar el costo final. Si corresponde, el monto se ajustará antes de confirmar el pedido.</p>
@@ -821,7 +826,7 @@
           </div>
         </div>
       </div>
-  
+
       <div class="mt-6">
         <button onclick="enviarWhatsApp()" class="w-full bg-[#25D366] text-white py-4 rounded-xl font-bold hover:bg-[#20ba5a] transition flex items-center justify-center gap-2 shadow-md uppercase tracking-wide">
           Enviar pedido por WhatsApp
@@ -837,19 +842,19 @@
       </div>
     </div>
   </div>
-  
+
   <!-- SCRIPT PRINCIPAL -->
   <script>
     const API_PRODUCTOS_URL = 'https://script.google.com/macros/s/AKfycbzBNp9tQ0ZJR9V7BIAIk1lHVDl6JlT-5pSYpqxw6MZvFR2VmNVlDrJ9FLRfaAHOezbckw/exec';
     const API_POPUP_URL = 'https://script.google.com/macros/s/AKfycbzBNp9tQ0ZJR9V7BIAIk1lHVDl6JlT-5pSYpqxw6MZvFR2VmNVlDrJ9FLRfaAHOezbckw/exec';
     const NUMERO_WHATSAPP = "584242942992";
-  
+
     let productos = [];
     let carrito = {};
     let tasaBcv = 0;
     let productoSeleccionadoTemporal = null;
     let promocionActiva = null;
-  
+
     function parsearPrecio(valor) {
       if (typeof valor === 'number') return Number.isFinite(valor) ? valor : 0;
       const limpio = String(valor ?? '')
@@ -859,7 +864,19 @@
       const num = parseFloat(limpio);
       return Number.isFinite(num) ? num : 0;
     }
-  
+
+    // Normaliza texto y nombres de productos ignorando emojis, tildes, signos y mayúsculas.
+    function normalizarTexto(valor) {
+      return String(valor || '')
+        .trim()
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
     // Persistencia (LocalStorage)
     function cargarCarritoGuardado() {
       const guardado = localStorage.getItem('carrito_tastypastries');
@@ -885,11 +902,11 @@
       }
       actualizarCarritoUI();
     }
-  
+
     function guardarCarrito() {
       localStorage.setItem('carrito_tastypastries', JSON.stringify(carrito));
     }
-  
+
     function actualizarFechaHora() {
       const ahora = new Date();
       const opcionesFecha = { year: 'numeric', month: 'long', day: 'numeric' };
@@ -901,7 +918,7 @@
     }
     setInterval(actualizarFechaHora, 1000);
     actualizarFechaHora();
-  
+
     async function obtenerTasaBCV() {
       const display = document.getElementById('tasa-bcv-display');
       try {
@@ -929,30 +946,31 @@
       }
       actualizarCarritoUI();
     }
-  
+
     async function cargarProductosSheets() {
       const statusEl = document.getElementById('catalogo-status');
       try {
         if (statusEl) statusEl.textContent = 'Cargando catálogo...';
         const urlActualizada = `${API_PRODUCTOS_URL}?_=${Date.now()}`;
         const res = await fetch(urlActualizada, { cache: 'no-store' });
-  
+
         if (!res.ok) {
           throw new Error(`La API respondió con estado ${res.status}`);
         }
-  
+
         const datos = await res.json();
         const lista = Array.isArray(datos)
           ? datos
           : (Array.isArray(datos?.productos) ? datos.productos : (Array.isArray(datos?.data) ? datos.data : null));
-  
+
         if (!lista) {
           throw new Error('La respuesta de la API no contiene una lista de productos.');
         }
-  
+
         productos = lista;
         renderProductos();
-  
+        actualizarCarritoUI();
+
         if (statusEl) {
           const activos = productos.filter(p => esVerdadero(p.activo)).length;
           statusEl.textContent = `Catálogo actualizado (${activos} productos)`;
@@ -969,12 +987,12 @@
         });
       }
     }
-  
+
     // Evita que datos procedentes de Google Sheets o del cliente se interpreten como HTML.
     function escapeHTML(value) {
       return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
     }
-  
+
     // Compartir secciones y productos: Web Share API con alternativa de copiar enlace.
     async function compartirContenido(titulo, texto, url) {
       const datos = { title: titulo, text: texto, url: url };
@@ -990,9 +1008,9 @@
         if (error && error.name !== 'AbortError') window.prompt('Copia este enlace para compartir:', url);
       }
     }
-  
+
     function urlCompartible(ruta) { return new URL(ruta, window.location.href).href; }
-  
+
     function crearBotonCompartir(texto, titulo, descripcion, ruta, clase) {
       const boton = document.createElement('button');
       boton.type = 'button';
@@ -1007,18 +1025,18 @@
       boton.addEventListener('keydown', event => event.stopPropagation());
       return boton;
     }
-  
+
     // Convierte enlaces de Google Drive a imagen directa y valida rutas locales o URLs.
     function normalizarUrlImagen(value) {
       const raw = String(value || '').trim();
       if (!raw) return '';
-  
+
       const driveMatch = raw.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=view&)?id=|thumbnail\?id=)([a-zA-Z0-9_-]+)/i)
         || raw.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/i);
       if (driveMatch && driveMatch[1]) {
         return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
       }
-  
+
       if (!/^https?:\/\//i.test(raw) && !raw.startsWith('/') && !raw.startsWith('./') && !raw.startsWith('../')) {
         if (/\.(jpe?g|png|webp|gif|avif)$/i.test(raw)) {
           return './' + raw;
@@ -1026,7 +1044,7 @@
       }
       return raw;
     }
-  
+
     function safeImageURL(value) {
       try {
         const normalizada = normalizarUrlImagen(value);
@@ -1035,7 +1053,7 @@
         return ['https:', 'http:'].includes(url.protocol) ? url.href : '';
       } catch (_) { return ''; }
     }
-  
+
     // Popup promocional: contenido y calendario administrados en la pestaña "Popup".
     function cerrarPopupPromocional() {
       const overlay = document.getElementById('promo-overlay');
@@ -1044,18 +1062,18 @@
       overlay.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
     }
-  
+
     function generarContenidoPromocion(p) {
       const normalizar = valor => String(valor || '').trim().toLowerCase()
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       const tipo = normalizar(p.tipo_promocion).toUpperCase().replace(/[\s-]+/g, '_');
       const alcance = normalizar(p.producto_aplica || 'TODOS').toUpperCase();
-      const valor = Math.max(0, Number(p.valor_promocion) || 0);
+      const valor = Math.max(0, parsearPrecio(p.valor_promocion));
       const listaProductos = String(p.productos_incluidos || '').split(/[;,\n]/).map(x => x.trim()).filter(Boolean);
-      const minimo = Math.max(0, Number(p.compra_minima) || 0);
+      const minimo = Math.max(0, parsearPrecio(p.compra_minima));
       let titulo = '';
       let mensaje = '';
-  
+
       if (tipo === 'DESCUENTO_PCT' && valor > 0) {
         titulo = `¡Aprovecha ${valor}% de descuento!`;
         mensaje = alcance === 'ESPECIFICOS' && listaProductos.length
@@ -1066,6 +1084,12 @@
         mensaje = alcance === 'ESPECIFICOS' && listaProductos.length
           ? `Descuento de $${valor.toFixed(2)} en: ${listaProductos.join(', ')}.`
           : `Descuento de $${valor.toFixed(2)} en tu compra.`;
+      } else if (tipo === 'SEGUNDA_UNIDAD' && valor > 0) {
+        const precioTexto = `$${valor.toFixed(2).replace(/\.00$/, '')}`;
+        titulo = `¡Segundo Ponqué en ${precioTexto}!`;
+        mensaje = alcance === 'ESPECIFICOS' && listaProductos.length
+          ? `Al llevar un ponqué o coffee cake a precio regular, llévate el 2.º por ${precioTexto} en: ${listaProductos.join(', ')}.`
+          : `Al llevar una unidad a precio regular, llévate la 2.ª unidad por ${precioTexto}.`;
       } else if (tipo === 'DELIVERY_FREE') {
         titulo = '¡Tu delivery va por nuestra cuenta!';
         mensaje = 'Disfruta de delivery gratis con esta promoción.';
@@ -1074,46 +1098,63 @@
         titulo = '¡Tenemos un regalo para ti!';
         mensaje = `Recibe ${cantidad} × ${String(p.producto_promocional).trim()} GRATIS con tu compra.`;
       }
-  
-      if (minimo > 0) mensaje += ` Compra mínima: $${minimo.toFixed(2)}.`;
-      if (alcance === 'ESPECIFICOS' && tipo !== 'DESCUENTO_PCT' && tipo !== 'DESCUENTO_FIJO' && listaProductos.length) {
+
+      if (minimo > 0 && tipo !== 'SEGUNDA_UNIDAD') mensaje += ` Compra mínima: $${minimo.toFixed(2)}.`;
+      if (alcance === 'ESPECIFICOS' && !['DESCUENTO_PCT', 'DESCUENTO_FIJO', 'SEGUNDA_UNIDAD'].includes(tipo) && listaProductos.length) {
         mensaje += ` Productos participantes: ${listaProductos.join(', ')}.`;
       }
       const codigo = String(p.codigo_promocional || '').trim();
       if (codigo) mensaje += ` Código promocional: ${codigo}.`;
       const condiciones = String(p.condiciones || '').trim();
       if (condiciones) mensaje += ` ${condiciones}`;
-  
+
       return { titulo, mensaje, tipo, valor, alcance, productos: listaProductos, minimo, codigo, condiciones };
     }
-  
+
     function mostrarPopupPromocional(p) {
       const overlay = document.getElementById('promo-overlay');
+      const dialog = document.getElementById('promo-dialog');
       const imagenURL = safeImageURL(p.imagen);
       const foto = document.getElementById('promo-photo');
       const imagen = document.getElementById('promo-image');
       const boton = document.getElementById('promo-action');
-  
+
       const contenidoPromo = generarContenidoPromocion(p);
       const tituloPersonalizado = String(p.titulo || '').trim();
       const mensajePersonalizado = String(p.mensaje || '').trim();
-      const partesMensaje = [mensajePersonalizado, contenidoPromo.mensaje].filter(Boolean);
       document.getElementById('promo-title').textContent = tituloPersonalizado || contenidoPromo.titulo || 'Una novedad de Tasty Pastries';
-      document.getElementById('promo-message').textContent = partesMensaje.join(' ');
-  
+
+      let textoFinalMensaje = mensajePersonalizado || contenidoPromo.mensaje;
+      if (mensajePersonalizado && contenidoPromo.codigo) {
+        const yaIncluyeCodigo = normalizarTexto(mensajePersonalizado).includes(normalizarTexto(contenidoPromo.codigo));
+        if (!yaIncluyeCodigo) {
+          textoFinalMensaje += `\nCódigo promocional: ${contenidoPromo.codigo}`;
+        }
+      }
+      document.getElementById('promo-message').textContent = textoFinalMensaje;
+
       if (imagenURL) {
+        imagen.onerror = function() {
+          imagen.onerror = null;
+          imagen.removeAttribute('src');
+          foto.hidden = true;
+          if (dialog) dialog.classList.add('sin-imagen');
+        };
         imagen.src = imagenURL;
         imagen.alt = String(p.titulo || 'Promoción Tasty Pastries');
         foto.hidden = false;
+        if (dialog) dialog.classList.remove('sin-imagen');
       } else {
+        imagen.onerror = null;
         imagen.removeAttribute('src');
         foto.hidden = true;
+        if (dialog) dialog.classList.add('sin-imagen');
       }
-  
+
       const accion = String(p.accion || '').trim().toLowerCase();
       const destino = String(p.url_destino || '').trim();
       let href = '';
-  
+
       if (accion === 'catalogo') {
         href = '#catalogo';
       } else if (accion === 'whatsapp') {
@@ -1125,7 +1166,7 @@
           if (url.protocol === 'https:' || url.protocol === 'http:') href = url.href;
         } catch (_) {}
       }
-  
+
       if (href) {
         boton.textContent = String(p.texto_boton || 'Conocer más');
         boton.href = href;
@@ -1148,13 +1189,13 @@
         boton.removeAttribute('href');
         boton.onclick = null;
       }
-  
+
       overlay.hidden = false;
       overlay.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
       document.getElementById('promo-close').focus();
     }
-  
+
     async function cargarPopupPromocional() {
       try {
         const respuesta = await fetch(`${API_POPUP_URL}?tipo=popup&_=${Date.now()}`, { cache: 'no-store' });
@@ -1163,12 +1204,12 @@
         if (!p || p.error) return;
         promocionActiva = p;
         actualizarCarritoUI();
-  
+
         const frecuencia = String(p.frecuencia || 'sesion').trim().toLowerCase();
         const identificador = String(p.id || p.titulo || 'promocion').trim().toLowerCase()
           .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'promocion';
         const clave = 'tasty_popup_' + identificador;
-  
+
         if (frecuencia === 'una_vez' || frecuencia === 'una vez') {
           if (localStorage.getItem(clave) === 'visto') return;
           localStorage.setItem(clave, 'visto');
@@ -1176,18 +1217,18 @@
           if (sessionStorage.getItem(clave) === 'visto') return;
           sessionStorage.setItem(clave, 'visto');
         }
-  
+
         mostrarPopupPromocional(p);
       } catch (error) {
         console.warn('No se pudo cargar la promoción:', error);
       }
     }
-  
+
     document.addEventListener('DOMContentLoaded', () => {
       const cerrar = document.getElementById('promo-close');
       const overlay = document.getElementById('promo-overlay');
       if (cerrar) cerrar.addEventListener('click', cerrarPopupPromocional);
-  
+
       if (overlay) overlay.addEventListener('click', event => {
         if (event.target === overlay) cerrarPopupPromocional();
       });
@@ -1195,13 +1236,13 @@
         if (event.key === 'Escape' && overlay && !overlay.hidden) cerrarPopupPromocional();
       });
     });
-  
+
     // Acepta los formatos habituales de casillas booleanas de Google Sheets.
     function esVerdadero(valor) {
       return valor === true || ['TRUE', '1', 'SI', 'SÍ', 'YES']
         .includes(String(valor ?? '').trim().toUpperCase());
     }
-  
+
     function crearImagenConFallback(imgUrl, altText, placeholderClass, placeholderText) {
       if (!imgUrl) {
         const blank = document.createElement('div');
@@ -1221,11 +1262,11 @@
       };
       return img;
     }
-  
+
     function renderDestacados() {
       const grid = document.getElementById('grid-destacados');
       if (!grid) return;
-  
+
       const unicos = [...new Map(
         productos
           .filter(p => esVerdadero(p.activo) && esVerdadero(p.destacado))
@@ -1233,11 +1274,11 @@
             const ordenA = Number(a.orden_destacado);
             const ordenB = Number(b.orden_destacado);
             return (Number.isFinite(ordenA) && ordenA > 0 ? ordenA : 999) -
-                   (Number.isFinite(ordenB) && ordenB > 0 ? ordenB : 999);
+              (Number.isFinite(ordenB) && ordenB > 0 ? ordenB : 999);
           })
           .map(p => [String(p.id), p])
       ).values()].slice(0, 4);
-  
+
       grid.replaceChildren();
       if (!unicos.length) {
         const msg = document.createElement('p');
@@ -1246,7 +1287,7 @@
         grid.appendChild(msg);
         return;
       }
-  
+
       unicos.forEach(p => {
         const card = document.createElement('article');
         card.className = 'featured-card';
@@ -1254,7 +1295,7 @@
         media.className = 'featured-media';
         const imgUrl = safeImageURL(p.img);
         media.appendChild(crearImagenConFallback(imgUrl, String(p.nombre || 'Producto Tasty Pastries'), 'featured-placeholder', 'Tasty Pastries'));
-  
+
         const body = document.createElement('div');
         body.className = 'featured-body';
         const name = document.createElement('h3');
@@ -1274,7 +1315,7 @@
         grid.appendChild(card);
       });
     }
-  
+
     function renderProductos() {
       const grids = {
         'ponques': document.getElementById('grid-ponques'),
@@ -1287,7 +1328,7 @@
         'navidenos': document.getElementById('grid-navidenos'),
         'otras': document.getElementById('grid-otras')
       };
-  
+
       const aliasCategorias = {
         'ponquesconharinadealmendras': 'almendras',
         'ponquesalmendras': 'almendras',
@@ -1295,10 +1336,10 @@
         'tortasdecumpleanos': 'tortas',
         'otraspropuestas': 'otras'
       };
-  
+
       renderDestacados();
       Object.values(grids).forEach(g => { if (g) g.innerHTML = ''; });
-  
+
       productos.forEach(p => {
         if (!esVerdadero(p.activo)) return;
         const precioNum = parsearPrecio(p.precio);
@@ -1309,11 +1350,11 @@
         card.tabIndex = 0;
         card.setAttribute('role', 'button');
         card.setAttribute('aria-label', `Ver opciones de ${p.nombre || 'producto'}`);
-  
+
         const media = document.createElement('div');
         media.className = 'product-card-media';
         media.appendChild(crearImagenConFallback(img, String(p.nombre || 'Producto Tasty Pastries'), 'product-card-placeholder', 'Imagen pendiente'));
-  
+
         const body = document.createElement('div');
         body.className = 'product-card-body';
         const title = document.createElement('h3');
@@ -1323,7 +1364,7 @@
         desc.className = 'product-card-description line-clamp-2';
         desc.textContent = p.desc || '';
         body.append(title, desc);
-  
+
         const footer = document.createElement('div');
         footer.className = 'product-card-footer';
         const price = document.createElement('span');
@@ -1335,10 +1376,10 @@
         const share = crearBotonCompartir('Compartir', p.nombre || 'Producto Tasty Pastries', 'Mira este producto de Tasty Pastries: ' + (p.nombre || ''), '#' + card.id);
         footer.append(price, action, share);
         card.append(media, body, footer);
-  
+
         card.addEventListener('click', () => abrirModal(p.id));
         card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirModal(p.id); } });
-  
+
         // Normaliza tildes, espacios y guiones: Navideños = navidenos.
         const catRaw = String(p.categoria || '')
           .normalize('NFD')
@@ -1349,7 +1390,7 @@
         const cat = aliasCategorias[catRaw] || catRaw;
         if (grids[cat]) grids[cat].appendChild(card);
       });
-  
+
       Object.entries(grids).forEach(([cat, grid]) => {
         if (grid && !grid.children.length) {
           const empty = document.createElement('p');
@@ -1358,19 +1399,19 @@
           grid.appendChild(empty);
         }
       });
-  
+
       if (location.hash.startsWith('#producto-')) {
         const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
         if (target) setTimeout(() => target.scrollIntoView({behavior: 'smooth', block: 'center'}), 150);
       }
     }
-  
+
     function abrirModal(id) {
       const p = productos.find(x => x.id == id);
       if (!p) return;
       productoSeleccionadoTemporal = p;
       const precioNum = parsearPrecio(p.precio);
-  
+
       if (typeof fbq === 'function') fbq('track', 'ViewContent', {content_name: String(p.nombre || 'Producto')});
       if (typeof gtag === 'function') gtag('event', 'view_item', {
         currency: 'USD',
@@ -1382,7 +1423,7 @@
           quantity: 1
         }]
       });
-  
+
       const img = safeImageURL(p.img);
       const imageContainer = document.getElementById('modal-img-container');
       imageContainer.replaceChildren();
@@ -1396,7 +1437,7 @@
       document.getElementById('modal-nombre').textContent = p.nombre || 'Producto';
       document.getElementById('modal-desc').textContent = p.desc || '';
       document.getElementById('modal-precio').textContent = `$${precioNum.toFixed(2).replace(/\.00$/, '')}`;
-  
+
       // Los detalles son opcionales y se administran desde columnas adicionales en Google Sheets.
       const detalles = document.getElementById('modal-detalles');
       detalles.replaceChildren();
@@ -1422,21 +1463,21 @@
         detalles.appendChild(seccion);
       });
       detalles.hidden = detalles.childElementCount === 0;
-  
+
       document.getElementById('btn-modal-agregar').onclick = () => agregarAlCarritoDesdeModal();
       document.getElementById('modal-producto').classList.remove('hidden');
     }
-  
+
     function cerrarModal() {
       document.getElementById('modal-producto').classList.add('hidden');
       productoSeleccionadoTemporal = null;
     }
-  
+
     function agregarAlCarritoDesdeModal() {
       if (!productoSeleccionadoTemporal) return;
       const p = productoSeleccionadoTemporal;
       const precioNum = parsearPrecio(p.precio);
-  
+
       if (typeof fbq === 'function') fbq('track', 'AddToCart', {content_name: String(p.nombre || 'Producto'), quantity: 1, value: precioNum, currency: 'USD'});
       if (typeof gtag === 'function') gtag('event', 'add_to_cart', {
         currency: 'USD',
@@ -1449,7 +1490,7 @@
         }]
       });
       const cartId = String(p.id);
-  
+
       if (carrito[cartId]) {
         carrito[cartId].cantidad++;
       } else {
@@ -1463,12 +1504,12 @@
       guardarCarrito();
       actualizarCarritoUI();
       cerrarModal();
-  
+
       const btn = document.getElementById('nav-contador-carrito').parentElement;
       btn.classList.add('scale-110', 'bg-[#A87853]');
       setTimeout(() => btn.classList.remove('scale-110', 'bg-[#A87853]'), 300);
     }
-  
+
     function cambiarCantidad(cartId, delta) {
       if (!carrito[cartId]) return;
       carrito[cartId].cantidad += delta;
@@ -1478,24 +1519,24 @@
       guardarCarrito();
       actualizarCarritoUI();
     }
-  
+
     function vaciarCarrito() {
       carrito = {};
       guardarCarrito();
       actualizarCarritoUI();
     }
-  
+
     // Confirmación manual: la página no puede verificar si el mensaje fue enviado en WhatsApp.
     function mostrarConfirmacionPedido() {
       const aviso = document.getElementById('confirmacion-pedido-whatsapp');
       if (aviso) aviso.classList.remove('hidden');
     }
-  
+
     function ocultarConfirmacionPedido() {
       const aviso = document.getElementById('confirmacion-pedido-whatsapp');
       if (aviso) aviso.classList.add('hidden');
     }
-  
+
     function confirmarPedidoEnviado() {
       vaciarCarrito();
       localStorage.removeItem('pedido_whatsapp_pendiente');
@@ -1506,52 +1547,127 @@
       document.getElementById('panel-carrito').classList.add('hidden');
       alert('Carrito limpiado. ¡Gracias por tu pedido! Tasty Pastries confirmará la disponibilidad por WhatsApp.');
     }
-  
+
     function conservarCarrito() {
       localStorage.removeItem('pedido_whatsapp_pendiente');
       ocultarConfirmacionPedido();
     }
-  
-    // Calcula la única promoción activa. producto_aplica admite TODOS o ESPECIFICOS.
+
+    function esPonqueOCoffeeCake(item) {
+      const prod = productos.find(x => String(x.id) === String(item.idBase));
+      const cat = normalizarTexto(prod?.categoria || '').replace(/\s+/g, '');
+      const nombreNorm = normalizarTexto(item.nombre);
+      if (['ponques', 'almendras', 'ponquesconharinadealmendras', 'ponquesalmendras', 'harinadealmendras', 'coffeecakes'].includes(cat)) {
+        return true;
+      }
+      return nombreNorm.includes('ponque') || nombreNorm.includes('coffee cake');
+    }
+
+    // Calcula la única promoción activa. Soporta DESCUENTO_PCT, DESCUENTO_FIJO, SEGUNDA_UNIDAD, DELIVERY_FREE y PRODUCTO_PRUEBA.
     function calcularPromocion(subtotal, tipoEntrega) {
       const p = promocionActiva;
       const resultado = {
         aplicada: false, tipo: '', descuento: 0, deliveryGratis: false,
         productoPrueba: '', cantidadPrueba: 0, titulo: '', codigo: '',
-        condiciones: '', subtotalElegible: 0
+        condiciones: '', subtotalElegible: 0, resumenAplicacion: ''
       };
       if (!p) return resultado;
-  
-      const normalizar = valor => String(valor || '').trim().toLowerCase()
-        .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      const tipo = normalizar(p.tipo_promocion).toUpperCase().replace(/[\s-]+/g, '_');
-      const alcance = normalizar(p.producto_aplica || 'TODOS').toUpperCase();
+
+      const tipo = normalizarTexto(p.tipo_promocion).toUpperCase().replace(/\s+/g, '_');
+      const alcance = normalizarTexto(p.producto_aplica || 'TODOS').toUpperCase();
       if (!['TODOS', 'ESPECIFICOS'].includes(alcance)) return resultado;
       const nombresIncluidos = String(p.productos_incluidos || '')
-        .split(/[;,\n]/).map(normalizar).filter(Boolean);
+        .split(/[;,\n]/).map(normalizarTexto).filter(Boolean);
       const items = Object.values(carrito);
+      const compraMinima = Math.max(0, parsearPrecio(p.compra_minima));
+
+      const contenidoPromo = generarContenidoPromocion(p);
+      resultado.tipo = tipo;
+      resultado.titulo = String(p.titulo || '').trim() || contenidoPromo.titulo || 'Promoción Tasty Pastries';
+      resultado.detalle = String(p.mensaje || '').trim() || contenidoPromo.mensaje || '';
+      resultado.codigo = String(p.codigo_promocional || '').trim();
+      resultado.condiciones = String(p.condiciones || '').trim();
+
+      if (tipo === 'SEGUNDA_UNIDAD') {
+        const precioSegundaUnidad = Math.max(0, parsearPrecio(p.valor_promocion));
+        if (precioSegundaUnidad <= 0) return resultado;
+
+        // Expande el carrito a unidades individuales para emparejar 1.ª unidad a precio regular + 2.ª unidad promocional.
+        const unidades = [];
+        items.forEach(item => {
+          const precioUnitario = parsearPrecio(item.precio);
+          const qty = Math.max(0, Math.floor(Number(item.cantidad) || 0));
+          const nombreNorm = normalizarTexto(item.nombre);
+          const enIncluidos = alcance === 'TODOS' ? true : nombresIncluidos.includes(nombreNorm);
+          const calificaPrimera = precioUnitario >= compraMinima && (alcance === 'TODOS' ? true : (enIncluidos || esPonqueOCoffeeCake(item)));
+          const calificaSegunda = enIncluidos && precioUnitario > precioSegundaUnidad;
+          for (let i = 0; i < qty; i++) {
+            unidades.push({
+              nombre: item.nombre,
+              precio: precioUnitario,
+              calificaPrimera,
+              calificaSegunda
+            });
+          }
+        });
+
+        const totalUnidades = unidades.length;
+        const maxPromos = Math.max(1, Math.floor(Number(p.cantidad_promocional) || 1));
+        const maxPares = Math.min(Math.floor(totalUnidades / 2), maxPromos);
+        if (maxPares <= 0) return resultado;
+
+        // Ordena de mayor a menor precio para reservar las unidades regulares más altas y aplicar beneficio en unidades elegibles.
+        const disponibles = unidades.map((u, idx) => ({ ...u, idx })).sort((a, b) => b.precio - a.precio);
+        const usados = new Set();
+        let descuentoTotal = 0;
+        const beneficiados = [];
+
+        for (let par = 0; par < maxPares; par++) {
+          // Busca primero una unidad regular que NO sea elegible como 2.ª unidad (si existe), para maximizar combinaciones válidas.
+          let primera = disponibles.find(u => !usados.has(u.idx) && u.calificaPrimera && !u.calificaSegunda);
+          if (!primera) {
+            primera = disponibles.find(u => !usados.has(u.idx) && u.calificaPrimera);
+          }
+          if (!primera) break;
+          usados.add(primera.idx);
+
+          const segunda = disponibles.find(u => !usados.has(u.idx) && u.calificaSegunda);
+          if (!segunda) {
+            usados.delete(primera.idx);
+            break;
+          }
+          usados.add(segunda.idx);
+
+          const ahorro = Math.max(0, segunda.precio - precioSegundaUnidad);
+          if (ahorro > 0) {
+            descuentoTotal += ahorro;
+            beneficiados.push(String(segunda.nombre || '').trim());
+            resultado.subtotalElegible += primera.precio + segunda.precio;
+          }
+        }
+
+        if (descuentoTotal <= 0) return resultado;
+        resultado.descuento = descuentoTotal;
+        resultado.aplicada = true;
+        const precioTexto = `$${precioSegundaUnidad.toFixed(2).replace(/\.00$/, '')}`;
+        resultado.resumenAplicacion = `2.ª unidad a ${precioTexto} aplicada en: ${beneficiados.join(', ')}`;
+        return resultado;
+      }
+
       const elegibles = alcance === 'ESPECIFICOS'
-        ? items.filter(item => nombresIncluidos.includes(normalizar(item.nombre)))
+        ? items.filter(item => nombresIncluidos.includes(normalizarTexto(item.nombre)))
         : items;
       const subtotalElegible = elegibles.reduce((suma, item) =>
         suma + (parsearPrecio(item.precio)) * (Number(item.cantidad) || 0), 0);
-      const compraMinima = Math.max(0, Number(p.compra_minima) || 0);
-  
+
       if (!elegibles.length || subtotalElegible <= 0 || subtotalElegible < compraMinima) return resultado;
-  
-      const contenidoPromo = generarContenidoPromocion(p);
-      resultado.tipo = tipo;
-      resultado.titulo = contenidoPromo.titulo || String(p.titulo || 'Promoción Tasty Pastries').trim();
-      resultado.detalle = contenidoPromo.mensaje || '';
-      resultado.codigo = String(p.codigo_promocional || '').trim();
-      resultado.condiciones = String(p.condiciones || '').trim();
       resultado.subtotalElegible = subtotalElegible;
-  
+
       if (tipo === 'DESCUENTO_PCT') {
-        const porcentaje = Math.min(100, Math.max(0, Number(p.valor_promocion) || 0));
+        const porcentaje = Math.min(100, Math.max(0, parsearPrecio(p.valor_promocion)));
         resultado.descuento = subtotalElegible * porcentaje / 100;
       } else if (tipo === 'DESCUENTO_FIJO') {
-        resultado.descuento = Math.min(subtotalElegible, Math.max(0, Number(p.valor_promocion) || 0));
+        resultado.descuento = Math.min(subtotalElegible, Math.max(0, parsearPrecio(p.valor_promocion)));
       } else if (tipo === 'DELIVERY_FREE') {
         resultado.deliveryGratis = tipoEntrega === 'delivery';
       } else if (tipo === 'PRODUCTO_PRUEBA') {
@@ -1563,20 +1679,20 @@
       } else {
         return resultado;
       }
-  
+
       resultado.aplicada = resultado.descuento > 0 || resultado.deliveryGratis ||
         (tipo === 'PRODUCTO_PRUEBA' && Boolean(resultado.productoPrueba));
       return resultado;
     }
-  
+
     function actualizarCarritoUI() {
       const lista = document.getElementById('lista-carrito-items');
       const contador = document.getElementById('nav-contador-carrito');
       const ids = Object.keys(carrito);
-  
+
       let totalItems = 0;
       let subtotal = 0;
-  
+
       if (ids.length === 0) {
         lista.innerHTML = `<p class="text-[#899078] text-sm text-center py-8">Tu carrito está vacío</p>`;
       } else {
@@ -1585,7 +1701,7 @@
           const item = carrito[cartId];
           totalItems += item.cantidad;
           subtotal += item.precio * item.cantidad;
-  
+
           lista.innerHTML += `
             <div class="flex justify-between items-center bg-white p-3 rounded-xl border border-[#A87853]/20 shadow-sm">
               <div class="pr-2 flex-1">
@@ -1604,7 +1720,7 @@
           button.addEventListener('click', () => cambiarCantidad(button.dataset.cartId, Number(button.dataset.delta)));
         });
       }
-  
+
       // Promoción activa y cálculo de delivery
       const tipoEntregaSelect = document.getElementById('tipo-entrega');
       const tipoEntrega = tipoEntregaSelect ? tipoEntregaSelect.value : 'delivery';
@@ -1621,24 +1737,36 @@
           : 'USD 4 es una tarifa preliminar para ubicaciones dentro de un radio de 18 km. Comparte tu ubicación de Google Maps por WhatsApp para confirmar el costo final. Si corresponde, el monto se ajustará antes de confirmar el pedido.';
         avisoDelivery.style.display = tipoEntrega === 'delivery' ? 'block' : 'none';
       }
-  
+
       const filaPromocion = document.getElementById('fila-promocion');
       const txtPromocion = document.getElementById('txt-promocion');
       const txtPromocionLabel = document.getElementById('txt-promocion-label');
+      const avisoPromocion = document.getElementById('aviso-promocion');
       if (filaPromocion) filaPromocion.style.display = promo.aplicada && promo.descuento > 0 ? 'flex' : 'none';
       if (txtPromocion) txtPromocion.textContent = '-$' + promo.descuento.toFixed(2);
       if (txtPromocionLabel) txtPromocionLabel.textContent = promo.titulo || 'Descuento promocional';
+      if (avisoPromocion) {
+        if (promo.aplicada && promo.resumenAplicacion) {
+          avisoPromocion.textContent = promo.codigo
+            ? `${promo.resumenAplicacion} (Código: ${promo.codigo})`
+            : promo.resumenAplicacion;
+          avisoPromocion.style.display = 'block';
+        } else {
+          avisoPromocion.textContent = '';
+          avisoPromocion.style.display = 'none';
+        }
+      }
       const filaProductoPrueba = document.getElementById('fila-producto-prueba');
       const txtProductoPrueba = document.getElementById('txt-producto-prueba');
       if (filaProductoPrueba) filaProductoPrueba.style.display = promo.aplicada && promo.productoPrueba ? 'flex' : 'none';
       if (txtProductoPrueba) txtProductoPrueba.textContent = `${promo.cantidadPrueba} × ${promo.productoPrueba} — GRATIS`;
-  
+
       const totalUsd = Math.max(0, subtotal - promo.descuento + costoDelivery);
-  
+
       contador.innerText = totalItems;
       document.getElementById('txt-subtotal').innerText = `$${subtotal.toFixed(2)}`;
       document.getElementById('txt-total').innerText = `$${totalUsd.toFixed(2)}`;
-  
+
       if (tasaBcv > 0) {
         const totalBs = totalUsd * tasaBcv;
         document.getElementById('txt-total-bs').innerText = `Bs. ${totalBs.toLocaleString('es-VE', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
@@ -1646,7 +1774,7 @@
         document.getElementById('txt-total-bs').innerText = 'Bs. --';
       }
     }
-  
+
     function toggleMenuMovil(force) {
       const menu = document.getElementById('menu-movil');
       const btn = document.getElementById('btn-menu-movil');
@@ -1657,7 +1785,7 @@
       btn.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú');
       btn.textContent = abrir ? '✕' : '☰';
     }
-  
+
     function toggleCarrito() {
       const panel = document.getElementById('panel-carrito');
       panel.classList.toggle('hidden');
@@ -1678,7 +1806,7 @@
         }
       }
     }
-  
+
     function enviarWhatsApp() {
       const ids = Object.keys(carrito);
       if (!ids.length) { alert('Agrega productos al carrito antes de finalizar.'); return; }
@@ -1686,7 +1814,7 @@
       const fecha = document.getElementById('cliente-fecha').value;
       const obs = document.getElementById('cliente-obs').value.trim();
       const tipoEntrega = document.getElementById('tipo-entrega').value;
-  
+
       if (fecha) {
         const minimo = new Date(Date.now() + 24 * 60 * 60 * 1000);
         const [y, m, d] = fecha.split('-').map(Number);
@@ -1694,7 +1822,7 @@
         const minimoFecha = new Date(minimo.getFullYear(), minimo.getMonth(), minimo.getDate());
         if (elegida < minimoFecha) { alert('La fecha indicada debe ser con al menos 24 horas de anticipación. También puedes dejarla en blanco y coordinarla por WhatsApp.'); return; }
       }
-  
+
       let subtotal = 0;
       const lineas = ['*MI PEDIDO – TASTY PASTRIES*', ''];
       if (nombre) lineas.push(`Nombre: ${nombre}`);
@@ -1712,8 +1840,10 @@
       if (promo.aplicada) {
         lineas.push('', '*PROMOCIÓN APLICADA:*');
         lineas.push(promo.titulo);
-        if (promo.detalle) lineas.push(promo.detalle);
-        if (promo.subtotalElegible > 0 && promo.subtotalElegible < subtotal) {
+        if (promo.resumenAplicacion) lineas.push(promo.resumenAplicacion);
+        else if (promo.detalle) lineas.push(promo.detalle);
+        if (promo.codigo) lineas.push('Código promocional: ' + promo.codigo);
+        if (promo.tipo !== 'SEGUNDA_UNIDAD' && promo.subtotalElegible > 0 && promo.subtotalElegible < subtotal) {
           lineas.push('Subtotal de productos participantes: $' + promo.subtotalElegible.toFixed(2));
         }
         if (promo.descuento > 0) lineas.push('Descuento aplicado: -$' + promo.descuento.toFixed(2));
@@ -1733,7 +1863,7 @@
       }
       if (obs) lineas.push('', `Observaciones: ${obs}`);
       lineas.push('', 'Por favor confirmar disponibilidad, lugar/datos de retiro y datos para Pago Móvil. El pedido quedará formalizado una vez recibido y verificado el pago.');
-  
+
       const itemsGA4 = ids.map(cartId => {
         const item = carrito[cartId];
         return {
@@ -1770,7 +1900,7 @@
         alert('No se pudo abrir WhatsApp. Revisa si tu navegador bloqueó la ventana emergente. Tu carrito se conserva.');
       }
     }
-  
+
     function activarDecoracionNavidena() {
       const ahora = new Date();
       const mes = ahora.getMonth();
@@ -1778,13 +1908,13 @@
       const temporadaActiva =
         (mes === 10 && dia >= 15) || mes === 11 || (mes === 0 && dia <= 7);
       if (!temporadaActiva || document.getElementById('christmas-stars')) return;
-  
+
       const capa = document.createElement('div');
       capa.id = 'christmas-stars';
       capa.setAttribute('aria-hidden', 'true');
       const cantidad = window.matchMedia('(max-width: 640px)').matches ? 46 : 72;
       const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  
+
       for (let i = 0; i < cantidad; i++) {
         const estrella = document.createElement('span');
         estrella.className = 'christmas-star ' + (i % 2 === 0 ? 'star-gold' : 'star-silver');
@@ -1798,7 +1928,7 @@
       }
       document.body.appendChild(capa);
     }
-  
+
     function inicializarPagina() {
       activarDecoracionNavidena();
       const tipoEntrega = document.getElementById('tipo-entrega');
@@ -1838,7 +1968,7 @@
       if (localStorage.getItem('pedido_whatsapp_pendiente') === 'true' && Object.keys(carrito).length) {
         mostrarConfirmacionPedido();
       }
-  
+
       // Accesos para compartir las secciones principales y categorías del catálogo.
       document.querySelectorAll('section[id], #catalogo > h2').forEach((bloque, indice) => {
         const titulo = bloque.matches('h2') ? bloque.textContent.trim() : (bloque.querySelector('h2')?.textContent || bloque.id);
@@ -1852,12 +1982,12 @@
           if (heading) heading.insertAdjacentElement('afterend', share);
         }
       });
-  
+
       cargarProductosSheets();
       obtenerTasaBCV();
       cargarPopupPromocional();
     }
-  
+
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', inicializarPagina);
     } else {
