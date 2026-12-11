@@ -120,7 +120,8 @@
     .share-article{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:0;border-radius:999px;background:var(--caramel);color:#fff;font-weight:700;box-shadow:0 5px 14px #563b3026;cursor:pointer;font:700 .9rem Lato,Arial,sans-serif}
     .share-article:hover{background:var(--chocolate);transform:translateY(-1px)}
     .share-hint{font-size:.8rem;color:#81796e}
-    .hero-image{width:100%;max-height:540px;object-fit:contain;object-position:center;border-radius:17px;margin:10px 0 28px;background:var(--cream);padding:10px;display:block}
+    .hero-image{width:100%;max-height:540px;object-fit:contain;object-position:center;border-radius:17px;margin:10px 0 28px;background:var(--cream);padding:10px;display:block;cursor:zoom-in;transition:transform .28s ease,box-shadow .28s ease}
+    @media(hover:hover){.hero-image:hover{transform:scale(1.015);box-shadow:0 12px 28px rgba(86,59,48,.16)}}
     .content{font-size:1.02rem}
     .content h2{margin:2.25em 0 .7em;font-size:clamp(1.55rem,4vw,2rem)}
     .content h3{font-size:1.32rem;margin:1.7em 0 .55em}
@@ -130,7 +131,72 @@
     .content ul,.content ol{padding-left:1.45rem;margin:0 0 1.4em}
     .content li{padding-left:.2rem;margin:.45em 0}
     .content a{color:var(--caramel);font-weight:700}
-    .content img{max-width:100%;height:auto;border-radius:13px}
+    .content img{max-width:100%;height:auto;border-radius:13px;cursor:zoom-in}
+    /* Galería de láminas más amplia y legible (2 columnas en PC, 1 columna grande en móvil) */
+    .content div[style*="grid-template-columns"],
+    .content .tp-gallery-grid{
+      display:grid !important;
+      grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+      gap:1.25rem !important;
+      margin:1.6rem 0 !important;
+    }
+    .content .tp-gallery-item{
+      position:relative;
+      margin:0 !important;
+      border-radius:14px;
+      overflow:hidden;
+      background:var(--cream);
+      border:1px solid var(--line);
+      box-shadow:0 6px 18px rgba(86,59,48,.08);
+      cursor:zoom-in;
+      transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+    }
+    .content .tp-gallery-item img{
+      width:100%;
+      height:auto;
+      display:block;
+      border-radius:14px;
+      transition:transform .32s ease;
+    }
+    .tp-zoom-badge{
+      position:absolute;
+      right:10px;
+      bottom:10px;
+      z-index:2;
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      padding:5px 11px;
+      border-radius:999px;
+      background:rgba(86,59,48,.86);
+      color:var(--cream);
+      font-size:.73rem;
+      font-weight:700;
+      letter-spacing:.02em;
+      pointer-events:none;
+      box-shadow:0 4px 10px rgba(0,0,0,.18);
+      opacity:.88;
+      transition:opacity .22s ease,transform .22s ease,background .22s ease;
+    }
+    @media(hover:hover){
+      .content .tp-gallery-item:hover{
+        transform:translateY(-3px);
+        border-color:var(--caramel);
+        box-shadow:0 14px 30px rgba(86,59,48,.18);
+      }
+      .content .tp-gallery-item:hover img{
+        transform:scale(1.035);
+      }
+      .content .tp-gallery-item:hover .tp-zoom-badge{
+        opacity:1;
+        background:var(--chocolate);
+        transform:scale(1.04);
+      }
+    }
+    .content .tp-gallery-item:focus-visible{
+      outline:3px solid var(--caramel);
+      outline-offset:3px;
+    }
     .content blockquote{margin:1.8em 0;padding:18px 22px;background:#f4ebdd;border-left:4px solid var(--caramel);border-radius:0 12px 12px 0;font-family:"Playfair Display",Georgia,serif;font-size:1.18rem}
     .content hr{border:0;border-top:1px solid var(--line);margin:2.2em 0}
     .recipe-data{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 25px}
@@ -163,7 +229,144 @@
     .site-footer{text-align:center;padding:22px;color:#81796e;font-size:.78rem}
     .not-found{text-align:center;padding:70px 0}
     .not-found a{color:var(--caramel);font-weight:700}
-    @media(max-width:600px){main{padding:34px 0 52px}.wrap{width:min(100% - 28px,820px)}.related-grid{grid-template-columns:1fr}.brand-note,.end-cta{padding:21px}.content{font-size:.98rem}}
+
+    /* Visor Lightbox a pantalla completa */
+    .tp-lightbox{
+      position:fixed;
+      inset:0;
+      z-index:9999;
+      display:none;
+      flex-direction:column;
+      justify-content:space-between;
+      align-items:center;
+      background:rgba(30,20,15,.93);
+      backdrop-filter:blur(5px);
+      -webkit-backdrop-filter:blur(5px);
+      padding:14px 16px 18px;
+      opacity:0;
+      transition:opacity .22s ease;
+    }
+    .tp-lightbox.is-open{
+      display:flex;
+      opacity:1;
+    }
+    .tp-lb-bar{
+      width:min(980px,100%);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      color:var(--cream);
+      z-index:3;
+    }
+    .tp-lb-counter{
+      font-size:.86rem;
+      font-weight:700;
+      letter-spacing:.06em;
+      background:rgba(244,235,221,.14);
+      padding:6px 13px;
+      border-radius:999px;
+    }
+    .tp-lb-actions{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .tp-lb-btn{
+      border:1px solid rgba(244,235,221,.28);
+      background:rgba(86,59,48,.85);
+      color:var(--cream);
+      border-radius:999px;
+      padding:7px 14px;
+      font:700 .84rem Lato,Arial,sans-serif;
+      cursor:pointer;
+      transition:background .18s ease,transform .18s ease;
+    }
+    .tp-lb-btn:hover{
+      background:var(--caramel);
+      border-color:var(--caramel);
+    }
+    .tp-lb-stage{
+      position:relative;
+      flex:1;
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:auto;
+      margin:10px 0;
+    }
+    .tp-lb-img{
+      max-width:92vw;
+      max-height:76vh;
+      width:auto;
+      height:auto;
+      object-fit:contain;
+      border-radius:14px;
+      background:var(--cream);
+      box-shadow:0 18px 48px rgba(0,0,0,.45);
+      transition:transform .24s ease;
+      cursor:zoom-in;
+      user-select:none;
+      -webkit-user-select:none;
+    }
+    .tp-lb-img.is-zoomed{
+      max-width:none;
+      max-height:none;
+      width:min(1080px,145vw);
+      cursor:zoom-out;
+    }
+    .tp-lb-nav{
+      position:fixed;
+      top:50%;
+      transform:translateY(-50%);
+      z-index:4;
+      width:44px;
+      height:44px;
+      border-radius:50%;
+      border:1px solid rgba(244,235,221,.35);
+      background:rgba(86,59,48,.88);
+      color:var(--cream);
+      font-size:1.5rem;
+      line-height:1;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      box-shadow:0 6px 18px rgba(0,0,0,.3);
+      transition:background .18s ease,transform .18s ease;
+    }
+    .tp-lb-nav:hover{
+      background:var(--caramel);
+      transform:translateY(-50%) scale(1.06);
+    }
+    .tp-lb-prev{left:14px}
+    .tp-lb-next{right:14px}
+    .tp-lb-caption{
+      width:min(760px,100%);
+      text-align:center;
+      color:#f4ebdde6;
+      font-size:.88rem;
+      line-height:1.45;
+      margin:0;
+    }
+
+    @media(max-width:640px){
+      main{padding:34px 0 52px}
+      .wrap{width:min(100% - 28px,820px)}
+      .content div[style*="grid-template-columns"],
+      .content .tp-gallery-grid{
+        grid-template-columns:1fr !important;
+        gap:1.15rem !important;
+      }
+      .related-grid{grid-template-columns:1fr}
+      .brand-note,.end-cta{padding:21px}
+      .content{font-size:.98rem}
+      .tp-lb-nav{width:38px;height:38px;font-size:1.3rem}
+      .tp-lb-prev{left:8px}
+      .tp-lb-next{right:8px}
+      .tp-lb-img{max-width:95vw;max-height:74vh}
+    }
   </style>
 </head>
 <body>
@@ -173,6 +376,24 @@
   <header class="site-header"><div class="wrap nav"><a href="../">← Blog Tasty Pastries</a><a href="../../">Ir a la tienda</a></div></header>
   <main class="wrap" id="article"><div class="not-found"><p class="eyebrow">Blog Tasty Pastries</p><h1>Abriendo el cuaderno de ideas…</h1></div></main>
   <footer class="site-footer">Tasty Pastries · Cultura gastronómica, creatividad y sabor · Caracas, Venezuela</footer>
+
+  <!-- Visor Lightbox para ampliar láminas y fotografías -->
+  <div class="tp-lightbox" id="tp-lightbox" role="dialog" aria-modal="true" aria-label="Visor de imagen ampliada" hidden>
+    <div class="tp-lb-bar">
+      <span class="tp-lb-counter" id="tp-lb-counter">1 / 1</span>
+      <div class="tp-lb-actions">
+        <button type="button" class="tp-lb-btn" id="tp-lb-zoom" aria-label="Alternar aumento">🔍 Ampliar</button>
+        <button type="button" class="tp-lb-btn" id="tp-lb-close" aria-label="Cerrar visor">✕ Cerrar</button>
+      </div>
+    </div>
+    <button type="button" class="tp-lb-nav tp-lb-prev" id="tp-lb-prev" aria-label="Imagen anterior">‹</button>
+    <div class="tp-lb-stage" id="tp-lb-stage">
+      <img class="tp-lb-img" id="tp-lb-img" src="" alt="">
+    </div>
+    <button type="button" class="tp-lb-nav tp-lb-next" id="tp-lb-next" aria-label="Imagen siguiente">›</button>
+    <p class="tp-lb-caption" id="tp-lb-caption"></p>
+  </div>
+
   <script>
     const API_BLOG_URL = 'https://script.google.com/macros/s/AKfycbyjREJ-sOwSZvClJVILak78aXt7r2JcRb6Wu3pIcsa1Bu2ORxQr24opV-uPGd3fDb5UQw/exec';
     const FALLBACK_POSTS_URL = '../data/publicaciones.json';
@@ -207,6 +428,160 @@
         return '<a class="related-card" href="'+relHref+'"><small>'+esc(item.categoria_label||item.categoria||'Tasty Pastries')+'</small><strong>'+esc(item.titulo)+'</strong></a>';
       }).join('')+'</div></section>';
     }
+
+    function initArticleGalleryAndLightbox(){
+      const articleEl=document.getElementById('article');
+      if(!articleEl)return;
+
+      // Normaliza contenedores de cuadrícula de láminas para mayor legibilidad
+      articleEl.querySelectorAll('.content div').forEach(div=>{
+        const inlineStyle=div.getAttribute('style')||'';
+        if(inlineStyle.includes('grid-template-columns')){
+          div.classList.add('tp-gallery-grid');
+        }
+      });
+
+      // Añade insignia "Ampliar" y accesibilidad a cada figura de la galería
+      articleEl.querySelectorAll('.content figure').forEach(fig=>{
+        const img=fig.querySelector('img');
+        if(!img)return;
+        fig.classList.add('tp-gallery-item');
+        fig.setAttribute('tabindex','0');
+        fig.setAttribute('role','button');
+        fig.setAttribute('aria-label',(img.alt||'Lámina de receta')+' — Toca para ampliar');
+        if(!fig.querySelector('.tp-zoom-badge')){
+          const badge=document.createElement('span');
+          badge.className='tp-zoom-badge';
+          badge.textContent='🔍 Ampliar';
+          fig.appendChild(badge);
+        }
+      });
+
+      const lightbox=document.getElementById('tp-lightbox');
+      const lbImg=document.getElementById('tp-lb-img');
+      const lbCounter=document.getElementById('tp-lb-counter');
+      const lbCaption=document.getElementById('tp-lb-caption');
+      const lbPrev=document.getElementById('tp-lb-prev');
+      const lbNext=document.getElementById('tp-lb-next');
+      const lbClose=document.getElementById('tp-lb-close');
+      const lbZoom=document.getElementById('tp-lb-zoom');
+      const lbStage=document.getElementById('tp-lb-stage');
+
+      let currentIndex=0;
+      let lastTrigger=null;
+
+      function getVisibleImages(){
+        return Array.from(articleEl.querySelectorAll('.hero-image, .content img')).filter(img=>{
+          if(!img.getAttribute('src'))return false;
+          if(img.style.display==='none')return false;
+          const fig=img.closest('figure');
+          if(fig&&fig.style.display==='none')return false;
+          return true;
+        });
+      }
+
+      function setZoom(zoomed){
+        lbImg.classList.toggle('is-zoomed',zoomed);
+        lbZoom.textContent=zoomed?'➖ Ajustar':'🔍 Ampliar';
+      }
+
+      function renderSlide(index){
+        const images=getVisibleImages();
+        if(!images.length)return;
+        currentIndex=(index+images.length)%images.length;
+        const target=images[currentIndex];
+        setZoom(false);
+        lbImg.src=target.currentSrc||target.src;
+        lbImg.alt=target.alt||'Imagen ampliada';
+        lbCaption.textContent=target.alt||'';
+        lbCounter.textContent=(currentIndex+1)+' / '+images.length;
+        const single=images.length<=1;
+        lbPrev.style.display=single?'none':'flex';
+        lbNext.style.display=single?'none':'flex';
+        lbStage.scrollTop=0;
+        lbStage.scrollLeft=0;
+      }
+
+      function openLightbox(targetImg,triggerEl){
+        const images=getVisibleImages();
+        const idx=images.indexOf(targetImg);
+        if(idx===-1)return;
+        lastTrigger=triggerEl||targetImg;
+        renderSlide(idx);
+        lightbox.hidden=false;
+        requestAnimationFrame(()=>lightbox.classList.add('is-open'));
+        document.body.style.overflow='hidden';
+        lbClose.focus();
+      }
+
+      function closeLightbox(){
+        if(!lightbox.classList.contains('is-open'))return;
+        lightbox.classList.remove('is-open');
+        setZoom(false);
+        document.body.style.overflow='';
+        setTimeout(()=>{lightbox.hidden=true;},200);
+        if(lastTrigger&&typeof lastTrigger.focus==='function')lastTrigger.focus();
+      }
+
+      articleEl.addEventListener('click',event=>{
+        const fig=event.target.closest('.tp-gallery-item');
+        if(fig){
+          const img=fig.querySelector('img');
+          if(img)openLightbox(img,fig);
+          return;
+        }
+        const img=event.target.closest('.hero-image, .content img');
+        if(img)openLightbox(img,img);
+      });
+
+      articleEl.addEventListener('keydown',event=>{
+        if(event.key!=='Enter'&&event.key!==' ')return;
+        const fig=event.target.closest('.tp-gallery-item');
+        if(fig){
+          event.preventDefault();
+          const img=fig.querySelector('img');
+          if(img)openLightbox(img,fig);
+        }
+      });
+
+      lbPrev.addEventListener('click',e=>{e.stopPropagation();renderSlide(currentIndex-1);});
+      lbNext.addEventListener('click',e=>{e.stopPropagation();renderSlide(currentIndex+1);});
+      lbClose.addEventListener('click',closeLightbox);
+      lbZoom.addEventListener('click',e=>{e.stopPropagation();setZoom(!lbImg.classList.contains('is-zoomed'));});
+      lbImg.addEventListener('click',e=>{e.stopPropagation();setZoom(!lbImg.classList.contains('is-zoomed'));});
+
+      lightbox.addEventListener('click',e=>{
+        if(e.target===lightbox||e.target===lbStage)closeLightbox();
+      });
+
+      document.addEventListener('keydown',e=>{
+        if(!lightbox.classList.contains('is-open'))return;
+        if(e.key==='Escape')closeLightbox();
+        else if(e.key==='ArrowLeft')renderSlide(currentIndex-1);
+        else if(e.key==='ArrowRight')renderSlide(currentIndex+1);
+      });
+
+      // Soporte táctil para deslizar entre láminas en móvil
+      let touchStartX=0;
+      let touchStartY=0;
+      lbStage.addEventListener('touchstart',e=>{
+        if(e.touches.length===1){
+          touchStartX=e.touches[0].clientX;
+          touchStartY=e.touches[0].clientY;
+        }
+      },{passive:true});
+
+      lbStage.addEventListener('touchend',e=>{
+        if(lbImg.classList.contains('is-zoomed')||e.changedTouches.length!==1)return;
+        const dx=e.changedTouches[0].clientX-touchStartX;
+        const dy=e.changedTouches[0].clientY-touchStartY;
+        if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.3){
+          if(dx<0)renderSlide(currentIndex+1);
+          else renderSlide(currentIndex-1);
+        }
+      },{passive:true});
+    }
+
     async function loadArticle(){
       let data=null;
       try{
@@ -232,7 +607,7 @@
       document.querySelector('meta[property="og:title"]').setAttribute('content',post.titulo);
       document.querySelector('meta[property="og:description"]').setAttribute('content',description);
       if(imgSrc)document.querySelector('meta[property="og:image"]').setAttribute('content',new URL(imgSrc,location.href).href);
-      const image=imgSrc?'<img class="hero-image" src="'+esc(imgSrc)+'" alt="'+esc(post.imagen_alt||post.titulo)+'" onerror="this.style.display=\'none\'">':'';
+      const image=imgSrc?'<img class="hero-image" src="'+esc(imgSrc)+'" alt="'+esc(post.imagen_alt||post.titulo)+'" onerror="this.style.display='none'">':'';
       const tags=(post.etiquetas||[]).map(tag=>'<span class="tag">'+esc(tag.replaceAll('-',' '))+'</span>').join('');
       const meta=[post.fecha_publicacion,post.tiempo_lectura?post.tiempo_lectura+' min de lectura':''].filter(Boolean).join(' · ');
       const body=post.contenido_html||'<p>El contenido de este artículo se está preparando.</p>';
@@ -255,6 +630,7 @@
       document.querySelectorAll('#article .content img').forEach(img=>{
         img.onerror=function(){const fig=this.closest('figure');if(fig)fig.style.display='none';else this.style.display='none';};
       });
+      initArticleGalleryAndLightbox();
       if(typeof fbq==='function')fbq('track','ViewContent',{content_name:String(post.titulo||'Artículo')});
       if(typeof gtag==='function')gtag('event','article_view',{content_type:'article',content_category:post.categoria||'uncategorized',article_slug:post.slug,article_title:post.titulo});
       document.getElementById('article').addEventListener('click',event=>{
