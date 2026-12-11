@@ -607,7 +607,7 @@
       document.querySelector('meta[property="og:title"]').setAttribute('content',post.titulo);
       document.querySelector('meta[property="og:description"]').setAttribute('content',description);
       if(imgSrc)document.querySelector('meta[property="og:image"]').setAttribute('content',new URL(imgSrc,location.href).href);
-      const image=imgSrc?'<img class="hero-image" src="'+esc(imgSrc)+'" alt="'+esc(post.imagen_alt||post.titulo)+'" onerror="this.style.display='none'">':'';
+      const image=imgSrc?'<img class="hero-image" src="'+esc(imgSrc)+'" alt="'+esc(post.imagen_alt||post.titulo)+'">':'';
       const tags=(post.etiquetas||[]).map(tag=>'<span class="tag">'+esc(tag.replaceAll('-',' '))+'</span>').join('');
       const meta=[post.fecha_publicacion,post.tiempo_lectura?post.tiempo_lectura+' min de lectura':''].filter(Boolean).join(' · ');
       const body=post.contenido_html||'<p>El contenido de este artículo se está preparando.</p>';
@@ -627,6 +627,8 @@
         '<aside class="brand-note"><h2>El universo Tasty Pastries</h2><p>'+esc(brandMessage)+'</p></aside>'+
         relatedMarkup(post,posts)+
         '<section class="end-cta"><h2>Sigamos descubriendo sabores</h2><p>Encuentra más ideas, recetas y novedades en nuestro blog y acompáñanos en Instagram.</p><div class="cta-links"><a href="'+esc(instagram)+'" target="_blank" rel="noopener noreferrer">Seguir en Instagram</a><a class="secondary" href="../">Explorar el blog</a><a class="secondary" href="../../#catalogo">Conocer nuestros productos</a></div></section>';
+      const heroImg=document.querySelector('#article .hero-image');
+      if(heroImg){heroImg.onerror=function(){this.style.display='none';};}
       document.querySelectorAll('#article .content img').forEach(img=>{
         img.onerror=function(){const fig=this.closest('figure');if(fig)fig.style.display='none';else this.style.display='none';};
       });
