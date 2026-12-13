@@ -275,6 +275,8 @@ overscroll-behavior:contain;
 #modal-producto.hidden { display:none !important; }
 #modal-producto > div {
 position:relative !important;
+display:flex !important;
+flex-direction:column !important;
 flex:0 1 28rem !important;
 width:100% !important;
 max-width:28rem !important;
@@ -282,13 +284,64 @@ max-height:calc(100dvh - 1.5rem) !important;
 height:auto !important;
 min-width:0 !important;
 margin:auto !important;
-overflow-x:hidden !important;
+overflow:hidden !important;
+}
+#modal-producto > div > button[onclick="cerrarModal()"] {
+position:absolute !important;
+top:.85rem !important;
+right:.85rem !important;
+z-index:20 !important;
+}
+#modal-producto > div > #modal-img-container {
+flex:0 0 auto !important;
+max-height:13rem !important;
+}
+#modal-producto > div > #modal-img-container.hidden {
+display:none !important;
+}
+#modal-producto > div > div:last-child {
+display:flex !important;
+flex-direction:column !important;
+flex:1 1 auto !important;
+min-height:0 !important;
+overflow:hidden !important;
+}
+#modal-producto-scroll-body {
+flex:1 1 auto !important;
+min-height:0 !important;
 overflow-y:auto !important;
+overflow-x:hidden !important;
+padding:1.25rem 1.5rem 1rem !important;
+}
+#modal-producto > div > #modal-img-container.hidden + div > #modal-producto-scroll-body {
+padding-top:2.65rem !important;
+}
+#modal-producto-footer-bar {
+flex:0 0 auto !important;
+display:flex !important;
+justify-content:space-between !important;
+align-items:center !important;
+gap:.75rem !important;
+padding:.9rem 1.5rem 1.25rem !important;
+background:#ffffff !important;
+border-top:1px solid rgba(168,120,83,.22) !important;
+box-shadow:0 -6px 18px rgba(86,59,48,.06) !important;
+z-index:10 !important;
+}
+#panel-carrito:not(.hidden) {
+display:flex !important;
 }
 @media(max-width:650px) {
 #promo-dialog { width:100% !important; max-width:28rem !important; }
 #modal-producto { padding:.75rem !important; }
 #modal-producto > div { flex-basis:100% !important; max-width:28rem !important; }
+}
+@media(max-width:380px) {
+#modal-producto-scroll-body { padding:1.1rem 1rem .9rem !important; }
+#modal-producto > div > #modal-img-container.hidden + div > #modal-producto-scroll-body { padding-top:2.55rem !important; }
+#modal-producto-footer-bar { padding:.8rem 1rem 1rem !important; gap:.5rem !important; }
+#modal-precio { font-size:1.3rem !important; }
+#btn-modal-agregar { padding:.65rem 1rem !important; font-size:.9rem !important; }
 }
 
 /* Decoración navideña temporal Tasty Pastries */
@@ -755,25 +808,27 @@ En Tasty Pastries cada pedido se prepara especialmente para nuestros clientes. T
 </footer>
 
 <!-- MODAL DE PRODUCTO (Ficha individual) -->
-<div id="modal-producto" class="fixed inset-0 bg-black/60 z-50 hidden flex justify-center items-center p-4 cursor-pointer">
+<div id="modal-producto" class="fixed inset-0 bg-black/60 z-50 hidden justify-center items-center p-4 cursor-pointer">
 <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl modal-enter relative cursor-default">
 <button onclick="cerrarModal()" class="absolute top-4 right-4 bg-white/80 w-8 h-8 rounded-full text-[#563B30] font-bold z-10">✕</button>
 <div id="modal-img-container" class="h-64 bg-gray-100 relative"></div>
-<div class="p-6">
+<div>
+<div id="modal-producto-scroll-body">
 <h3 id="modal-nombre" class="text-2xl font-bold text-[#563B30] mb-2 font-serif">Nombre</h3>
 <p id="modal-desc" class="text-[#899078] text-sm mb-4">Descripción</p>
-<div id="modal-detalles" class="space-y-4 mb-5"></div>
+<div id="modal-detalles" class="space-y-4"></div>
+</div>
 
-<div class="flex justify-between items-center mt-2 border-t border-[#A87853]/20 pt-4 gap-3">
+<div id="modal-producto-footer-bar">
 <span id="modal-precio" class="text-2xl font-bold text-[#A87853]">$0</span>
-<button id="btn-modal-agregar" class="bg-[#563B30] text-white px-6 py-3 rounded-xl font-bold hover:bg-[#3a2720] transition">Añadir al carrito</button>
+<button id="btn-modal-agregar" class="bg-[#563B30] text-white px-6 py-3 rounded-xl font-bold hover:bg-[#3a2720] transition shrink-0">Añadir al carrito</button>
 </div>
 </div>
 </div>
 </div>
 
 <!-- PANEL DEL CARRITO -->
-<div id="panel-carrito" class="fixed inset-0 bg-black/50 z-50 hidden flex justify-end cursor-pointer">
+<div id="panel-carrito" class="fixed inset-0 bg-black/50 z-50 hidden justify-end cursor-pointer">
 <div class="bg-white w-[calc(100%-2.75rem)] max-w-md h-full p-5 sm:p-6 overflow-y-auto flex flex-col justify-between shadow-2xl modal-enter cursor-default">
 <div>
 <div class="flex justify-between items-center mb-6 border-b border-[#A87853]/20 pb-4">
@@ -1491,11 +1546,18 @@ const img = safeImageURL(p.img);
 const imageContainer = document.getElementById('modal-img-container');
 imageContainer.replaceChildren();
 if (img) {
+imageContainer.classList.remove('hidden');
 const image = document.createElement('img');
 image.src = img;
 image.alt = String(p.nombre || 'Producto');
 image.className = 'w-full h-full object-cover';
+image.onerror = function() {
+imageContainer.replaceChildren();
+imageContainer.classList.add('hidden');
+};
 imageContainer.appendChild(image);
+} else {
+imageContainer.classList.add('hidden');
 }
 document.getElementById('modal-nombre').textContent = p.nombre || 'Producto';
 document.getElementById('modal-desc').textContent = p.desc || '';
@@ -1527,6 +1589,8 @@ detalles.appendChild(seccion);
 });
 detalles.hidden = detalles.childElementCount === 0;
 
+const scrollBody = document.getElementById('modal-producto-scroll-body');
+if (scrollBody) scrollBody.scrollTop = 0;
 document.getElementById('btn-modal-agregar').onclick = () => agregarAlCarritoDesdeModal();
 document.getElementById('modal-producto').classList.remove('hidden');
 }
