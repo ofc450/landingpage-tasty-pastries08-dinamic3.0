@@ -74,6 +74,10 @@ font-weight:700; white-space:nowrap; transition:background .2s ease,color .2s ea
 .featured-title { font-size:1.12rem; line-height:1.35; }
 .featured-description { color:#899078; font-size:.85rem; line-height:1.5; margin-top:.45rem; flex:1; }
 .featured-action { border:0; background:transparent; color:#A87853; padding:.55rem 0 0; justify-content:flex-start; }
+.featured-card { cursor:pointer; }
+.featured-card:focus-visible { outline:3px solid #A87853; outline-offset:3px; }
+.featured-card:hover .featured-action { background:transparent; color:#563B30; text-decoration:underline; }
+#favoritos, [id^="favorito-"], [id^="producto-"] { scroll-margin-top:136px; }
 @media (max-width: 420px) {
 .product-card-footer { padding-left:1rem; padding-right:1rem; }
 .product-card-price { font-size:1.22rem; }
@@ -1061,6 +1065,9 @@ if (!overlay) return;
 overlay.hidden = true;
 overlay.setAttribute('aria-hidden', 'true');
 document.body.style.overflow = '';
+if (location.hash && location.hash.length > 1) {
+enfocarDestinoHash();
+}
 }
 
 function generarContenidoPromocion(p) {
@@ -1276,7 +1283,7 @@ const ordenB = Number(b.orden_destacado);
 return (Number.isFinite(ordenA) && ordenA > 0 ? ordenA : 999) -
 (Number.isFinite(ordenB) && ordenB > 0 ? ordenB : 999);
 })
-.map(p => [String(p.id), p])
+.map(p => [String(p.id).trim(), p])
 ).values()].slice(0, 4);
 
 grid.replaceChildren();
@@ -1289,9 +1296,14 @@ return;
 }
 
 unicos.forEach(p => {
+const idLimpio = String(p.id).trim();
 const card = document.createElement('article');
 card.className = 'featured-card';
-card.id = 'favorito-' + encodeURIComponent(String(p.id));
+card.id = 'favorito-' + idLimpio;
+card.tabIndex = 0;
+card.setAttribute('role', 'button');
+card.setAttribute('aria-label', `Conocer ${p.nombre || 'producto'}`);
+
 const media = document.createElement('div');
 media.className = 'featured-media';
 const imgUrl = safeImageURL(p.img);
@@ -1309,10 +1321,22 @@ const btn = document.createElement('button');
 btn.type = 'button';
 btn.className = 'featured-action';
 btn.textContent = 'Conocer este producto →';
-btn.addEventListener('click', () => abrirModal(p.id));
-const share = crearBotonCompartir('Compartir', p.nombre || 'Producto Tasty Pastries', 'Mira este producto de Tasty Pastries: ' + (p.nombre || ''), '#' + card.id, 'inline-flex items-center justify-center gap-2 rounded-full border border-[#A87853]/50 bg-white px-3 py-2 text-xs font-bold text-[#563B30] shadow-sm transition hover:bg-[#F4EBDD] mt-2');
+btn.addEventListener('click', event => {
+event.stopPropagation();
+abrirModal(p.id);
+});
+const share = crearBotonCompartir('Compartir', p.nombre || 'Producto Tasty Pastries', 'Mira este producto de Tasty Pastries: ' + (p.nombre || ''), '#' + encodeURIComponent(card.id), 'inline-flex items-center justify-center gap-2 rounded-full border border-[#A87853]/50 bg-white px-3 py-2 text-xs font-bold text-[#563B30] shadow-sm transition hover:bg-[#F4EBDD] mt-2');
 body.append(name, desc, btn, share);
 card.append(media, body);
+
+card.addEventListener('click', () => abrirModal(p.id));
+card.addEventListener('keydown', e => {
+if (e.key === 'Enter' || e.key === ' ') {
+e.preventDefault();
+abrirModal(p.id);
+}
+});
+
 grid.appendChild(card);
 });
 }
@@ -1406,6 +1430,9 @@ enfocarDestinoHash();
 
 function enfocarDestinoHash() {
 if (!location.hash || location.hash.length <= 1) return;
+const overlay = document.getElementById('promo-overlay');
+if (overlay && !overlay.hidden) return;
+
 let hashId = location.hash.slice(1);
 try {
 hashId = decodeURIComponent(hashId);
@@ -1418,22 +1445,26 @@ target = document.getElementById(hashId.replace('producto-', 'favorito-'));
 target = document.getElementById(hashId.replace('favorito-', 'producto-'));
 }
 
-if (target) {
+if (!target) return;
+
 const esProducto = hashId.startsWith('producto-') || hashId.startsWith('favorito-');
-setTimeout(() => {
+const desplazar = () => {
 target.scrollIntoView({ behavior: 'smooth', block: esProducto ? 'center' : 'start' });
+};
+
+setTimeout(() => {
+desplazar();
 if (esProducto) {
-const prevOutline = target.style.outline;
-const prevOffset = target.style.outlineOffset;
 target.style.outline = '3px solid #A87853';
 target.style.outlineOffset = '4px';
 setTimeout(() => {
-target.style.outline = prevOutline;
-target.style.outlineOffset = prevOffset;
-}, 2200);
+target.style.outline = '';
+target.style.outlineOffset = '';
+}, 2500);
 }
-}, 150);
-}
+}, 180);
+
+setTimeout(desplazar, 750);
 }
 
 window.addEventListener('hashchange', enfocarDestinoHash);
