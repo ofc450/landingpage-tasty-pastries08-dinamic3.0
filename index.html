@@ -890,14 +890,6 @@ En Tasty Pastries cada pedido se prepara especialmente para nuestros clientes. T
 <button onclick="enviarWhatsApp()" class="w-full bg-[#25D366] text-white py-4 rounded-xl font-bold hover:bg-[#20ba5a] transition flex items-center justify-center gap-2 shadow-md uppercase tracking-wide">
 Enviar pedido por WhatsApp
 </button>
-<div id="confirmacion-pedido-whatsapp" class="hidden mt-4 p-4 rounded-xl border border-[#899078]/40 bg-[#F4EBDD]" role="status" aria-live="polite">
-<p class="font-bold text-[#563B30] text-sm">¿Ya enviaste tu pedido?</p>
-<p class="text-xs text-[#899078] mt-1 mb-3">Si ya enviaste el mensaje desde WhatsApp, puedes limpiar el carrito. Si aún no lo has enviado, consérvalo.</p>
-<div class="flex flex-col gap-2">
-<button type="button" onclick="confirmarPedidoEnviado()" class="w-full bg-[#899078] text-white py-3 rounded-lg font-bold text-sm hover:bg-[#6c725e] transition">Sí, ya envié mi pedido. Limpiar carrito</button>
-<button type="button" onclick="conservarCarrito()" class="w-full border border-[#A87853]/40 text-[#563B30] py-2 rounded-lg font-bold text-sm">Todavía no. Conservar carrito</button>
-</div>
-</div>
 </div>
 </div>
 </div>
@@ -930,7 +922,7 @@ return String(valor || '')
 .trim()
 .toLowerCase()
 .normalize('NFD')
-.replace(/[\u0300-\u036f]/g, '')
+.replace(/[̀-ͯ]/g, '')
 .replace(/[^a-z0-9\s]+/g, ' ')
 .replace(/\s+/g, ' ')
 .trim();
@@ -1127,11 +1119,12 @@ enfocarDestinoHash();
 
 function generarContenidoPromocion(p) {
 const normalizar = valor => String(valor || '').trim().toLowerCase()
-.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+.normalize('NFD').replace(/[̀-ͯ]/g, '');
 const tipo = normalizar(p.tipo_promocion).toUpperCase().replace(/[\s-]+/g, '_');
 const alcance = normalizar(p.producto_aplica || 'TODOS').toUpperCase();
 const valor = Math.max(0, parsearPrecio(p.valor_promocion));
-const listaProductos = String(p.productos_incluidos || '').split(/[;,\n]/).map(x => x.trim()).filter(Boolean);
+const listaProductos = String(p.productos_incluidos || '').split(/[;,
+]/).map(x => x.trim()).filter(Boolean);
 const minimo = Math.max(0, parsearPrecio(p.compra_minima));
 let titulo = '';
 let mensaje = '';
@@ -1190,7 +1183,8 @@ let textoFinalMensaje = mensajePersonalizado || contenidoPromo.mensaje;
 if (mensajePersonalizado && contenidoPromo.codigo) {
 const yaIncluyeCodigo = normalizarTexto(mensajePersonalizado).includes(normalizarTexto(contenidoPromo.codigo));
 if (!yaIncluyeCodigo) {
-textoFinalMensaje += `\nCódigo promocional: ${contenidoPromo.codigo}`;
+textoFinalMensaje += `
+Código promocional: ${contenidoPromo.codigo}`;
 }
 }
 document.getElementById('promo-message').textContent = textoFinalMensaje;
@@ -1463,7 +1457,7 @@ card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') 
 // Normaliza tildes, espacios y guiones: Navideños = navidenos.
 const catRaw = String(p.categoria || '')
 .normalize('NFD')
-.replace(/[\u0300-\u036f]/g, '')
+.replace(/[̀-ͯ]/g, '')
 .toLowerCase()
 .trim()
 .replace(/[\s_-]+/g, '');
@@ -1654,33 +1648,6 @@ guardarCarrito();
 actualizarCarritoUI();
 }
 
-// Confirmación manual: la página no puede verificar si el mensaje fue enviado en WhatsApp.
-function mostrarConfirmacionPedido() {
-const aviso = document.getElementById('confirmacion-pedido-whatsapp');
-if (aviso) aviso.classList.remove('hidden');
-}
-
-function ocultarConfirmacionPedido() {
-const aviso = document.getElementById('confirmacion-pedido-whatsapp');
-if (aviso) aviso.classList.add('hidden');
-}
-
-function confirmarPedidoEnviado() {
-vaciarCarrito();
-localStorage.removeItem('pedido_whatsapp_pendiente');
-ocultarConfirmacionPedido();
-document.getElementById('cliente-nombre').value = '';
-document.getElementById('cliente-fecha').value = '';
-document.getElementById('cliente-obs').value = '';
-document.getElementById('panel-carrito').classList.add('hidden');
-alert('Carrito limpiado. ¡Gracias por tu pedido! Tasty Pastries confirmará la disponibilidad por WhatsApp.');
-}
-
-function conservarCarrito() {
-localStorage.removeItem('pedido_whatsapp_pendiente');
-ocultarConfirmacionPedido();
-}
-
 function esPonqueOCoffeeCake(item) {
 const prod = productos.find(x => String(x.id) === String(item.idBase));
 const cat = normalizarTexto(prod?.categoria || '').replace(/\s+/g, '');
@@ -1705,7 +1672,8 @@ const tipo = normalizarTexto(p.tipo_promocion).toUpperCase().replace(/\s+/g, '_'
 const alcance = normalizarTexto(p.producto_aplica || 'TODOS').toUpperCase();
 if (!['TODOS', 'ESPECIFICOS'].includes(alcance)) return resultado;
 const nombresIncluidos = String(p.productos_incluidos || '')
-.split(/[;,\n]/).map(normalizarTexto).filter(Boolean);
+.split(/[;,
+]/).map(normalizarTexto).filter(Boolean);
 const items = Object.values(carrito);
 const compraMinima = Math.max(0, parsearPrecio(p.compra_minima));
 
@@ -2019,7 +1987,8 @@ currency: 'USD',
 value: totalFinal,
 num_items: ids.reduce((acc, id) => acc + (Number(carrito[id].cantidad) || 1), 0)
 });
-const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(lineas.join('\n'))}`;
+const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(lineas.join('
+'))}`;
 const ventanaWhatsApp = window.open(url, '_blank');
 if (ventanaWhatsApp) {
 if (typeof fbq === 'function') fbq('trackCustom', 'WhatsAppContact');
@@ -2030,8 +1999,19 @@ value: totalFinal,
 items: itemsGA4
 });
 ventanaWhatsApp.opener = null;
-localStorage.setItem('pedido_whatsapp_pendiente', 'true');
-mostrarConfirmacionPedido();
+
+// Reinicia carrito, campos opcionales y cierra el panel automáticamente
+setTimeout(() => {
+vaciarCarrito();
+localStorage.removeItem('pedido_whatsapp_pendiente');
+const inputNombre = document.getElementById('cliente-nombre');
+const inputFecha = document.getElementById('cliente-fecha');
+const inputObs = document.getElementById('cliente-obs');
+if (inputNombre) inputNombre.value = '';
+if (inputFecha) inputFecha.value = '';
+if (inputObs) inputObs.value = '';
+cerrarCarrito();
+}, 300);
 } else {
 alert('No se pudo abrir WhatsApp. Revisa si tu navegador bloqueó la ventana emergente. Tu carrito se conserva.');
 }
@@ -2134,9 +2114,6 @@ cerrarCarrito();
 });
 
 cargarCarritoGuardado();
-if (localStorage.getItem('pedido_whatsapp_pendiente') === 'true' && Object.keys(carrito).length) {
-mostrarConfirmacionPedido();
-}
 
 // Accesos para compartir las secciones principales y categorías del catálogo.
 document.querySelectorAll('section[id], #catalogo > h2').forEach((bloque, indice) => {
